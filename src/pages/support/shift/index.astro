@@ -1,0 +1,6 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { docs } from '../../../content/products';
+const articles=docs.filter(d=>d.product==='shift');
+---
+<MainLayout title="Shift support" description="Support information for Shift."><section class="wrap page-intro"><span class="eyebrow">Product support</span><h1 class="page-title">Shift support</h1><p>Verified help and documentation for Shift.</p></section><section class="wrap page-content"><div class="split-list"><article class="info-box"><h2>Documentation</h2>{articles.length?articles.map(d=><p><a href={`/support/docs/shift/${d.slug}`}>{d.title} →</a></p>):<p>No published documentation is available yet.</p>}<a href="/shift/docs">Documentation availability →</a></article><article class="info-box"><h2>Availability</h2><p>Shift is in development. Installation information will be added when verified.</p><a href="/shift/download">Release information →</a></article></div><p style="margin-top:20px"><a href="/support/contact">Contact support →</a></p></section></MainLayout>

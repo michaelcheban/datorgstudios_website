@@ -1,0 +1,6 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { products } from '../../content/products';
+const product=products.find(p=>p.slug==='shift')!;
+---
+<MainLayout title="Shift availability" description="Availability information for Shift."><section class="wrap page-intro"><span class="eyebrow">Shift · Availability</span><h1 class="page-title">{product.status==='Released'&&product.downloadUrl?'Downloads':'Not available yet'}</h1><p>{product.status==='Released'&&product.downloadUrl?'The current version is available below.':`Shift is ${product.status.toLowerCase()}. Download information will appear here when a release is available.`}</p></section><section class="wrap page-content"><div class="empty"><h2>{product.status==='Released'&&product.downloadUrl?'Available download':'Release information will be shared here'}</h2><p>{product.status==='Released'&&product.downloadUrl?'':`Shift has not been released. No downloads or release dates have been announced.`}</p>{product.status==='Released'&&product.downloadUrl&&<a class="button button-primary" href={product.downloadUrl}>Download Shift</a>}</div><p class="copy"><a href="/shift">← Back to Shift</a></p></section></MainLayout>

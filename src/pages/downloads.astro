@@ -1,0 +1,5 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { products } from '../content/products';
+---
+<MainLayout title="Downloads" description="Download information for Datorg Studios products."><section class="wrap page-intro"><span class="eyebrow">Product availability</span><h1 class="page-title">Downloads</h1><p>Official downloads will be listed here when products are released.</p></section><section class="wrap page-content"><div class="split-list">{products.map(p=><article class="info-box"><span class="eyebrow">{p.status}</span><h2>{p.name}</h2><p>{p.status==='Released'&&p.downloadUrl?'A release is available.':`${p.name} is in development. There are no downloads yet.`}</p><a class="button button-secondary" href={`/${p.slug}/download`}>Availability</a></article>)}</div></section></MainLayout>

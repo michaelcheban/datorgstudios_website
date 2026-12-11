@@ -1,0 +1,5 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { publishedNews } from '../content/products';
+---
+<MainLayout title="News" description="Company and product announcements from Datorg Studios."><section class="wrap page-intro"><span class="eyebrow">From the studio</span><h1 class="page-title">News</h1><p>Company and product announcements.</p></section><section class="wrap page-content">{publishedNews.length? <div class="split-list">{publishedNews.map(n=><article class="info-box"><span class="eyebrow">{n.date}</span><h2>{n.title}</h2><p>{n.summary}</p><a href={`/news/${n.slug}`}>Read update →</a></article>)}</div>:<div class="empty"><h2>No announcements yet</h2><p>There are no published company or product announcements.</p></div>}</section></MainLayout>

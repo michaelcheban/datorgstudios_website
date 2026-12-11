@@ -1,0 +1,6 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { products } from '../../content/products';
+const product=products.find(p=>p.slug==='gather')!;
+---
+<MainLayout title="Gather availability" description="Availability information for Gather."><section class="wrap page-intro"><span class="eyebrow">Gather · Availability</span><h1 class="page-title">{product.status==='Released'?'Available now':'Not available yet'}</h1><p>{product.status==='Released'&&product.applicationUrl?'Gather is available to open in your browser.':'Gather is in development. Availability information will be updated here when a release is ready.'}</p></section><section class="wrap page-content"><div class="empty"><h2>{product.status==='Released'&&product.applicationUrl?'Open Gather':'Release information will be shared here'}</h2><p>{product.status==='Released'&&product.applicationUrl?'':`Gather is ${product.status.toLowerCase()}. No application link or release date has been announced.`}</p>{product.status==='Released'&&product.applicationUrl&&<a class="button button-primary" href={product.applicationUrl}>Open Gather</a>}</div><p class="copy"><a href="/gather">← Back to Gather</a></p></section></MainLayout>

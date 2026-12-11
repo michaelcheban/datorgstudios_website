@@ -1,0 +1,6 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { docs } from '../../../content/products';
+const articles=docs;
+---
+<MainLayout title="Support documentation" description="Search product support documentation."><section class="wrap page-intro"><span class="eyebrow">Support center</span><h1 class="page-title">Documentation</h1><p>Search verified product documentation and support articles.</p><form class="search-panel" action="/search" method="get"><label class="sr-only" for="support-query">Search documentation</label><input id="support-query" name="q" type="search" placeholder="Search support articles"/><button class="button button-primary">Search</button></form></section><section class="wrap page-content">{articles.length?<div class="split-list">{articles.map(d=><a class="info-box" href={`/support/docs/${d.product}/${d.slug}`}><span class="eyebrow">{d.category}</span><h2>{d.title}</h2><p>{d.body.slice(0,160)}</p></a>)}</div>:<div class="empty"><h2>Documentation is being prepared</h2><p>Verified product documentation will appear here when available.</p></div>}</section></MainLayout>

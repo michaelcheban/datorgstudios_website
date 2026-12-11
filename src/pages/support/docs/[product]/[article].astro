@@ -1,0 +1,7 @@
+---
+import MainLayout from '../../../../layouts/MainLayout.astro';
+import { products, docs } from '../../../../content/products';
+export function getStaticPaths(){return docs.map(d=>({params:{product:d.product,article:d.slug},props:{doc:d}}))}
+const {doc}=Astro.props;const product=products.find(item=>item.slug===doc.product);
+---
+<MainLayout title={doc.title} description={doc.title}><article class="wrap page-intro"><span class="eyebrow"><a href={`/support/${product?.slug}`}>{product?.name} support</a> · {doc.category}</span><h1 class="page-title">{doc.title}</h1><p>Updated {doc.updated}</p></article><section class="wrap page-content legal">{doc.body.split(/\n\s*\n/).map(paragraph=><p>{paragraph}</p>)}<p><a href={`/support/${product?.slug}`}>← Back to {product?.name} support</a></p></section></MainLayout>

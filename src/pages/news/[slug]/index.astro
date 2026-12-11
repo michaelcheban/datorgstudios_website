@@ -1,0 +1,7 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { publishedNews } from '../../../content/products';
+export function getStaticPaths(){return publishedNews.map(item=>({params:{slug:item.slug},props:{item}}))}
+const {item}=Astro.props;
+---
+<MainLayout title={item.title} description={item.summary}><article class="wrap page-intro"><span class="eyebrow">Datorg Studios · {item.date}</span><h1 class="page-title">{item.title}</h1><p>{item.summary}</p></article><section class="wrap page-content legal"><p>{item.body??item.summary}</p><p><a href="/news">← All news</a></p></section></MainLayout>
