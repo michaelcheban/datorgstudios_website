@@ -70,3 +70,5 @@ Do not deploy publicly until the owner reviews the legal drafts, supplies the of
 ## Notes
 
 The privacy policy and terms are drafts. This website does not implement a CMS authentication service, form submission backend, analytics, user accounts, or product download hosting. Do not represent those features as active until configured and validated.
+
+datorgstudios.com is currently offline. To view the website, go to https://datorgstudios-website.pages.dev/
