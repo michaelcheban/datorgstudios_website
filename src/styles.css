@@ -49,3 +49,94 @@ h1,h2,h3,h4,h5,h6,p,a,button,strong,b,small,label,dt,dd,li,span,th,td{font-weigh
 @media(min-width:641px){.hero p.hero-slogan{font-size:clamp(24px,2.2vw,30px);color:var(--accent)}}
 @media(min-width:361px){.hero p.hero-slogan{font-size:clamp(24px,2.2vw,30px);color:var(--accent)}}@media(max-width:360px){.hero p.hero-slogan{font-size:22px;color:var(--accent)}}
 @media(max-width:800px){.section-heading{display:block}.section-heading p{margin-top:12px}}
+
+/* Shared page alignment and editorial design tokens */
+:root{
+  --page-gutter:var(--home-gutter);
+  --content-max:1360px;
+  --reading-width:820px;
+  --intro-copy-width:700px;
+  --section-space:clamp(52px,7vw,88px);
+  --component-gap:clamp(14px,2vw,22px);
+  --radius-small:10px;
+  --radius-surface:14px;
+  --surface-edge:rgba(240,241,237,.11);
+  --surface-top:rgba(240,241,237,.08);
+  --surface-level-shadow:0 14px 34px rgba(0,0,0,.19),inset 0 1px 0 rgba(240,241,237,.05);
+  --surface-floating-shadow:0 18px 42px rgba(0,0,0,.3),inset 0 1px 0 rgba(240,241,237,.09);
+}
+
+/* Interior-page introductions and following sections share the home gutter. */
+.page-intro.wrap,
+.page-content.wrap,
+.site-footer>.wrap{
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  padding-inline:var(--page-gutter);
+}
+.page-intro.wrap{
+  padding-top:94px;
+  padding-bottom:clamp(24px,3vw,38px);
+}
+.page-intro .page-title{
+  max-width:1100px;
+  margin:14px 0 16px;
+  font-size:clamp(2.5rem,5vw,4.35rem);
+  line-height:1.06;
+  letter-spacing:-.055em;
+}
+.page-intro>p:not(.hero-slogan){
+  max-width:var(--intro-copy-width);
+  font-size:clamp(16px,1.35vw,18px);
+  line-height:1.65;
+  margin:0 0 16px;
+}
+.page-intro>.actions{margin-top:22px}
+.page-intro>.search-panel{max-width:760px;margin-top:20px}
+.page-content.wrap{padding-top:8px;padding-bottom:var(--section-space)}
+.page-content>.split-list,
+.page-content>.product-detail,
+.page-content>.product-list,
+.page-content>.result-list{max-width:var(--content-max);margin-left:0}
+.page-content>.empty{width:min(100%,920px)}
+.page-content.legal>*{max-width:var(--reading-width)}
+.page-content.legal>p,
+.page-content.legal>li{line-height:1.78}
+.page-content.legal>h2{margin-top:18px}
+.product-detail>.copy{max-width:900px}
+.contact-form{width:min(100%,690px)}
+.field label{font-weight:300}
+.statement{font-weight:300}
+.site-footer>.wrap{padding-top:0}
+.site-footer{padding-top:clamp(34px,5vw,52px)}
+
+/* Keep elevation cues consistent across content and floating interfaces. */
+.info-box,.product-aside,.empty{
+  border-color:var(--surface-edge);
+  border-top-color:var(--surface-top);
+  border-radius:var(--radius-surface);
+  box-shadow:var(--surface-level-shadow);
+}
+.product-row{border-radius:var(--radius-surface)}
+.search-panel input,.field input,.field textarea{
+  border-radius:var(--radius-small);
+}
+.button{min-height:46px;border-radius:var(--radius-small)}
+.dialog-box{box-shadow:var(--surface-floating-shadow)}
+
+@media(max-width:800px){
+  .page-intro.wrap{padding-top:88px}
+  .page-intro .page-title{font-size:clamp(2.35rem,6vw,3.5rem)}
+  .page-content.wrap{padding-top:12px}
+  .site-footer>.wrap{padding-inline:var(--page-gutter)}
+}
+@media(max-width:640px){
+  .page-intro.wrap{padding-top:88px;padding-bottom:20px}
+  .page-intro .page-title{font-size:clamp(2.05rem,9vw,2.75rem);line-height:1.1}
+  .page-intro>p:not(.hero-slogan){font-size:16px}
+  .page-intro>.actions{margin-top:18px}
+  .page-content.wrap{padding-top:0;padding-bottom:58px}
+  .page-content>.product-detail{padding-top:24px}
+  .page-content.legal>h2{margin-top:12px}
+}
